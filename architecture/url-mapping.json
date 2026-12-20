@@ -1,0 +1,7 @@
+{
+  "https://netrax.local/controls/storage-retention.requirement.json": "controls/storage-retention.requirement.json",
+  "https://netrax.local/controls/self-restart.requirement.json": "controls/self-restart.requirement.json",
+  "https://netrax.local/controls/no-port-forwarding.requirement.json": "controls/no-port-forwarding.requirement.json",
+  "https://netrax.local/controls/free-only.requirement.json": "controls/free-only.requirement.json",
+  "https://netrax.local/controls/private-alerts.requirement.json": "controls/private-alerts.requirement.json"
+}

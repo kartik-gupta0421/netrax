@@ -37,6 +37,13 @@ class AlertsTest {
         assertTrue(back.single().resolved)
     }
 
+    @Test fun `removing an offline camera does not send back online`() {
+        val e = AlertEngine()
+        val st = CameraStatus("c1", startedAtMs = 0)
+        assertEquals(1, e.evaluate(AlertInputs(3 * min, mapOf("c1" to 1), listOf(st), HealthHistory(), false)).size)
+        assertTrue(e.evaluate(AlertInputs(4 * min, emptyMap(), emptyList(), HealthHistory(), false)).isEmpty())
+    }
+
     @Test fun `camera that never connected alerts 2 minutes after start`() {
         val e = AlertEngine()
         val a = e.evaluate(AlertInputs(3 * min, mapOf("c1" to 2), listOf(CameraStatus("c1", startedAtMs = 0)), HealthHistory(), false))

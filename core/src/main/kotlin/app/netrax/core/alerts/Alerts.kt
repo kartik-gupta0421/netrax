@@ -102,6 +102,8 @@ class AlertEngine(private val rules: AlertRules = AlertRules()) {
         val cleared = active.keys.filter { it !in firing }
         for (k in cleared) {
             val a = active.remove(k)!!
+            // A camera that was removed or paused is not "back online": drop its alert quietly.
+            if (k.startsWith("camera-offline:") && k.substringAfter(':') !in i.cameraNumbers) continue
             out.add(a.copy(title = resolvedTitle(a), message = "Back to normal.", priority = AlertPriority.LOW, tags = listOf("white_check_mark"), resolved = true))
         }
         return out

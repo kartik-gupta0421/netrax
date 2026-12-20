@@ -1,0 +1,17 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/control-requirement.json",
+  "$id": "https://netrax.local/controls/private-alerts.requirement.json",
+  "control-id": "NTX-005",
+  "name": "private-alerts",
+  "description": "Alerts carry no names, faces or images.",
+  "title": "private-alerts",
+  "type": "object",
+  "properties": {
+    "message-content": {
+      "const": "event-and-camera-number-only"
+    }
+  },
+  "required": [
+    "message-content"
+  ]
+}

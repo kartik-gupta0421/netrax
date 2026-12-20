@@ -1,0 +1,22 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/control-requirement.json",
+  "$id": "https://netrax.local/controls/self-restart.requirement.json",
+  "control-id": "NTX-002",
+  "name": "self-restart",
+  "description": "The hub restarts itself after crashes, reboots and battery-saver kills.",
+  "title": "self-restart",
+  "type": "object",
+  "properties": {
+    "watchdog-minutes": {
+      "type": "integer",
+      "maximum": 15
+    },
+    "restart-on-boot": {
+      "const": true
+    }
+  },
+  "required": [
+    "watchdog-minutes",
+    "restart-on-boot"
+  ]
+}

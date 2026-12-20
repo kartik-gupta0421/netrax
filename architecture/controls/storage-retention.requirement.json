@@ -1,0 +1,28 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/control-requirement.json",
+  "$id": "https://netrax.local/controls/storage-retention.requirement.json",
+  "control-id": "NTX-001",
+  "name": "storage-retention",
+  "description": "Storage never fills; oldest unstarred footage goes first; footage past the age limit is deleted.",
+  "title": "storage-retention",
+  "type": "object",
+  "properties": {
+    "min-free-percent": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 50
+    },
+    "max-age-days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "starred-kept": {
+      "const": true
+    }
+  },
+  "required": [
+    "min-free-percent",
+    "max-age-days",
+    "starred-kept"
+  ]
+}

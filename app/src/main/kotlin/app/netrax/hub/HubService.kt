@@ -60,7 +60,7 @@ class HubService : LifecycleService() {
     private var recordersJob: Job? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
-    private val recorders = LinkedHashMap<String, CameraRecorder>()
+    private val recorders = java.util.concurrent.ConcurrentHashMap<String, CameraRecorder>()
     private val health = HealthHistory()
     private val alertEngine = AlertEngine()
     private lateinit var dispatcher: AlertDispatcher

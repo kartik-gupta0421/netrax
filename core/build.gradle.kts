@@ -22,10 +22,3 @@ tasks.test {
     testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }
 
-// Small command-line recorder for testing against a real or simulated camera from a PC.
-tasks.register<JavaExec>("recordCli") {
-    group = "netrax"
-    classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("app.netrax.core.cli.RecordCliKt")
-    args = (project.findProperty("cliArgs") as String? ?: "").split(" ").filter { it.isNotBlank() }
-}

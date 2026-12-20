@@ -1,0 +1,334 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "unique-id": "netrax",
+  "name": "NETRAX home CCTV hub",
+  "description": "Free, offline-first home security: one old Android phone (the hub) records every camera 24/7 to its own storage. Family phones view and receive alerts. No paid services, no port forwarding.",
+  "metadata": {
+    "rules": {
+      "allowed-external-services": [
+        "ntfy",
+        "tailscale"
+      ],
+      "allowed-lan-ports": [
+        554,
+        2020
+      ],
+      "paid-services": "none",
+      "port-forwarding": "none"
+    }
+  },
+  "nodes": [
+    {
+      "unique-id": "family",
+      "node-type": "actor",
+      "name": "Family members",
+      "description": "3 to 4 people: one Admin, the rest Viewers."
+    },
+    {
+      "unique-id": "home-lan",
+      "node-type": "network",
+      "name": "Home Wi-Fi",
+      "description": "The home router's LAN. Cameras keep fixed IPs via DHCP reservations. Nothing is forwarded from the internet."
+    },
+    {
+      "unique-id": "hub",
+      "node-type": "system",
+      "name": "NETRAX hub phone",
+      "description": "Old Android phone on a charger, indoors. Records all cameras, cleans up storage, watches its own health, sends alerts.",
+      "metadata": {
+        "phase": 1,
+        "min-android": "8.0 (API 26)"
+      },
+      "controls": {
+        "storage-retention": {
+          "description": "Never lets the card fill: keeps 8% free, deletes oldest unstarred footage first, deletes footage past the age limit (14 days default).",
+          "requirements": [
+            {
+              "requirement-url": "https://netrax.local/controls/storage-retention.requirement.json",
+              "config": {
+                "min-free-percent": 8,
+                "max-age-days": 14,
+                "starred-kept": true
+              }
+            }
+          ]
+        },
+        "self-restart": {
+          "description": "Foreground service, boot receiver, WorkManager watchdog every 15 min, battery-optimisation exemption.",
+          "requirements": [
+            {
+              "requirement-url": "https://netrax.local/controls/self-restart.requirement.json",
+              "config": {
+                "watchdog-minutes": 15,
+                "restart-on-boot": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "hub-recorder",
+      "node-type": "service",
+      "name": "Recorder",
+      "description": "Pulls H.264 over RTSP/TCP and writes 5-minute MP4 segments without re-encoding. A sidecar index makes every segment recoverable after a crash or power cut."
+    },
+    {
+      "unique-id": "hub-storage",
+      "node-type": "database",
+      "name": "Recording storage",
+      "description": "MP4 segments in NETRAX's app folder on the memory card (256 GB+ High Endurance recommended)."
+    },
+    {
+      "unique-id": "hub-alerts",
+      "node-type": "service",
+      "name": "Alert engine",
+      "description": "Camera offline over 2 min, recording failed, card missing or full, phone hot, unplugged or draining. Also re-arms a scheduled 'hub silent' message every 10 min."
+    },
+    {
+      "unique-id": "tapo-cam-1",
+      "node-type": "system",
+      "name": "Tapo C320WS camera 1",
+      "description": "Outdoor 2K camera. stream1 (2560x1440) is recorded; stream2 is used for live view. Keeps its own microSD copy. Tapo Care cloud off.",
+      "interfaces": [
+        {
+          "unique-id": "cam1-rtsp",
+          "host": "camera-1-fixed-ip",
+          "port": 554
+        },
+        {
+          "unique-id": "cam1-onvif",
+          "host": "camera-1-fixed-ip",
+          "port": 2020
+        }
+      ]
+    },
+    {
+      "unique-id": "tapo-cam-2",
+      "node-type": "system",
+      "name": "Tapo C320WS camera 2",
+      "description": "Second outdoor 2K camera, same setup as camera 1.",
+      "interfaces": [
+        {
+          "unique-id": "cam2-rtsp",
+          "host": "camera-2-fixed-ip",
+          "port": 554
+        },
+        {
+          "unique-id": "cam2-onvif",
+          "host": "camera-2-fixed-ip",
+          "port": 2020
+        }
+      ]
+    },
+    {
+      "unique-id": "family-phone",
+      "node-type": "webclient",
+      "name": "Family phones",
+      "description": "ntfy app for alerts now; NETRAX viewer mode and Tailscale for remote view in Phase 2.",
+      "metadata": {
+        "phase": 1
+      }
+    },
+    {
+      "unique-id": "ntfy",
+      "node-type": "service",
+      "name": "ntfy.sh (free, no account)",
+      "description": "Public push service. The topic is a random 32-character secret shared by QR. Messages carry no names, faces or images. Self-hosting is optional.",
+      "metadata": {
+        "cost": "free",
+        "external": true
+      }
+    },
+    {
+      "unique-id": "tailscale",
+      "node-type": "network",
+      "name": "Tailscale (free Personal plan)",
+      "description": "Private network for remote live view and playback without port forwarding. Planned for Phase 2.",
+      "metadata": {
+        "cost": "free",
+        "external": true,
+        "phase": 2
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "hub-composition",
+      "description": "The hub app is made of the recorder, its storage and the alert engine.",
+      "relationship-type": {
+        "composed-of": {
+          "container": "hub",
+          "nodes": [
+            "hub-recorder",
+            "hub-storage",
+            "hub-alerts"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "lan-deployment",
+      "description": "Hub and cameras sit on the home LAN.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "home-lan",
+          "nodes": [
+            "hub",
+            "tapo-cam-1",
+            "tapo-cam-2"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "recorder-to-cam-1",
+      "description": "RTSP over TCP (interleaved RTP), Digest login with the Tapo Camera Account. LAN only.",
+      "protocol": "TCP",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "hub-recorder"
+          },
+          "destination": {
+            "node": "tapo-cam-1",
+            "interfaces": [
+              "cam1-rtsp"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "recorder-to-cam-2",
+      "description": "RTSP over TCP (interleaved RTP), Digest login with the Tapo Camera Account. LAN only.",
+      "protocol": "TCP",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "hub-recorder"
+          },
+          "destination": {
+            "node": "tapo-cam-2",
+            "interfaces": [
+              "cam2-rtsp"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "recorder-to-storage",
+      "description": "Writes MP4 segments and sidecar indexes.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "hub-recorder"
+          },
+          "destination": {
+            "node": "hub-storage"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "alerts-to-ntfy",
+      "description": "HTTPS POST of alert text, and the scheduled 'hub silent' message that each check-in replaces.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "hub-alerts"
+          },
+          "destination": {
+            "node": "ntfy"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "ntfy-to-family",
+      "description": "The ntfy app on family phones subscribes to the topic.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "family-phone"
+          },
+          "destination": {
+            "node": "ntfy"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "family-to-hub-remote",
+      "description": "Phase 2: family phones reach the hub over Tailscale for remote live view and playback.",
+      "protocol": "TLS",
+      "metadata": {
+        "phase": 2
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "family-phone"
+          },
+          "destination": {
+            "node": "tailscale"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "family-uses-phones",
+      "description": "Family members get alerts and (later) view cameras on their own phones.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "family",
+          "nodes": [
+            "family-phone",
+            "hub"
+          ]
+        }
+      }
+    }
+  ],
+  "controls": {
+    "no-port-forwarding": {
+      "description": "Nothing on the home network is reachable from the internet. Remote access only through Tailscale.",
+      "requirements": [
+        {
+          "requirement-url": "https://netrax.local/controls/no-port-forwarding.requirement.json",
+          "config": {
+            "open-ports-on-router": []
+          }
+        }
+      ]
+    },
+    "free-only": {
+      "description": "No paid services, subscriptions, API keys or cards. External services limited to ntfy and Tailscale free tiers.",
+      "requirements": [
+        {
+          "requirement-url": "https://netrax.local/controls/free-only.requirement.json",
+          "config": {
+            "allowed-external-services": [
+              "ntfy",
+              "tailscale"
+            ]
+          }
+        }
+      ]
+    },
+    "private-alerts": {
+      "description": "Alert messages contain only what happened and a camera number: no names, faces or images.",
+      "requirements": [
+        {
+          "requirement-url": "https://netrax.local/controls/private-alerts.requirement.json",
+          "config": {
+            "message-content": "event-and-camera-number-only"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/control-requirement.json",
+  "$id": "https://netrax.local/controls/no-port-forwarding.requirement.json",
+  "control-id": "NTX-003",
+  "name": "no-port-forwarding",
+  "description": "No router port is opened to the internet.",
+  "title": "no-port-forwarding",
+  "type": "object",
+  "properties": {
+    "open-ports-on-router": {
+      "type": "array",
+      "maxItems": 0
+    }
+  },
+  "required": [
+    "open-ports-on-router"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/control-requirement.json",
+  "$id": "https://netrax.local/controls/free-only.requirement.json",
+  "control-id": "NTX-004",
+  "name": "free-only",
+  "description": "Only free external services that need no card or API key.",
+  "title": "free-only",
+  "type": "object",
+  "properties": {
+    "allowed-external-services": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ntfy",
+          "tailscale"
+        ]
+      }
+    }
+  },
+  "required": [
+    "allowed-external-services"
+  ]
+}
