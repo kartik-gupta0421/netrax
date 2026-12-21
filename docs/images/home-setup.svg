@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b6f8c"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d9822b"/></marker>
+  </defs>
+  <rect width="1100" height="520" rx="18" fill="#f7fafc"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0b1d2e">How NETRAX sits in a home</text>
+  <text x="40" y="74" font-size="15" fill="#4a6272">Video never leaves the house. Only tiny, anonymous alert messages go out through the free ntfy service.</text>
+
+  <!-- house -->
+  <path d="M40 190 L330 110 L620 190 L620 490 L40 490 Z" fill="#ffffff" stroke="#9fb7c4" stroke-width="3"/>
+  <text x="60" y="215" font-size="15" font-weight="700" fill="#4a6272">HOME WI-FI (LAN)</text>
+
+  <!-- cameras -->
+  <g transform="translate(70,250)">
+    <rect width="140" height="72" rx="12" fill="#e6f2f7" stroke="#2b6f8c" stroke-width="2"/>
+    <circle cx="36" cy="36" r="18" fill="#0b1d2e"/><circle cx="36" cy="36" r="8" fill="#4fd1c5"/>
+    <text x="64" y="32" font-size="13" font-weight="700" fill="#0b1d2e">Tapo</text>
+    <text x="64" y="50" font-size="12" fill="#4a6272">C320WS #1</text>
+  </g>
+  <g transform="translate(70,380)">
+    <rect width="140" height="72" rx="12" fill="#e6f2f7" stroke="#2b6f8c" stroke-width="2"/>
+    <circle cx="36" cy="36" r="18" fill="#0b1d2e"/><circle cx="36" cy="36" r="8" fill="#4fd1c5"/>
+    <text x="64" y="32" font-size="13" font-weight="700" fill="#0b1d2e">Tapo</text>
+    <text x="64" y="50" font-size="12" fill="#4a6272">C320WS #2</text>
+  </g>
+
+  <!-- router -->
+  <g transform="translate(270,320)">
+    <rect width="110" height="56" rx="10" fill="#ffffff" stroke="#2b6f8c" stroke-width="2"/>
+    <text x="55" y="34" font-size="14" font-weight="700" fill="#0b1d2e" text-anchor="middle">Router</text>
+    <line x1="30" y1="0" x2="22" y2="-20" stroke="#2b6f8c" stroke-width="3"/>
+    <line x1="80" y1="0" x2="88" y2="-20" stroke="#2b6f8c" stroke-width="3"/>
+  </g>
+
+  <!-- hub phone -->
+  <g transform="translate(430,240)">
+    <rect width="120" height="210" rx="18" fill="#0b1d2e"/>
+    <rect x="10" y="22" width="100" height="160" rx="6" fill="#123b52"/>
+    <text x="60" y="58" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">NETRAX</text>
+    <text x="60" y="78" font-size="12" fill="#b9d7e6" text-anchor="middle">hub mode</text>
+    <circle cx="36" cy="108" r="7" fill="#ff5d5d"/><text x="48" y="113" font-size="12" fill="#ffffff">REC x2</text>
+    <rect x="22" y="128" width="76" height="8" rx="4" fill="#4fd1c5"/>
+    <text x="60" y="160" font-size="11" fill="#b9d7e6" text-anchor="middle">on charger</text>
+    <rect x="86" y="190" width="26" height="16" rx="3" fill="#d9822b"/>
+    <text x="60" y="235" font-size="13" fill="#4a6272" text-anchor="middle">microSD 256 GB+</text>
+  </g>
+
+  <!-- RTSP flows -->
+  <path d="M210 286 C280 286 320 250 425 290" fill="none" stroke="#2b6f8c" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M210 416 C280 416 330 430 425 380" fill="none" stroke="#2b6f8c" stroke-width="3" marker-end="url(#a)"/>
+  <text x="250" y="250" font-size="13" fill="#2b6f8c" font-weight="700">RTSP :554, H.264 2K</text>
+  <text x="252" y="456" font-size="12" fill="#2b6f8c">copied, never re-encoded</text>
+
+  <!-- internet -->
+  <g transform="translate(700,150)">
+    <path d="M40 70 a40 40 0 0 1 70 -30 a45 45 0 0 1 85 10 a35 35 0 0 1 10 70 h-155 a35 35 0 0 1 -10 -50z" fill="#fff4e8" stroke="#d9822b" stroke-width="2"/>
+    <text x="118" y="95" font-size="16" font-weight="700" fill="#8a4b10" text-anchor="middle">ntfy.sh</text>
+    <text x="118" y="114" font-size="12" fill="#8a4b10" text-anchor="middle">free push, random topic</text>
+  </g>
+  <path d="M552 290 C620 260 650 230 720 225" fill="none" stroke="#d9822b" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#b)"/>
+  <text x="590" y="300" font-size="12" fill="#8a4b10">"Camera 2 offline"</text>
+
+  <!-- family phones -->
+  <g transform="translate(940,120)">
+    <rect width="64" height="110" rx="12" fill="#ffffff" stroke="#0b1d2e" stroke-width="3"/>
+    <rect x="8" y="22" width="48" height="26" rx="4" fill="#fff4e8" stroke="#d9822b"/>
+    <text x="32" y="40" font-size="10" fill="#8a4b10" text-anchor="middle">alert</text>
+  </g>
+  <g transform="translate(940,260)">
+    <rect width="64" height="110" rx="12" fill="#ffffff" stroke="#0b1d2e" stroke-width="3"/>
+    <rect x="8" y="22" width="48" height="26" rx="4" fill="#fff4e8" stroke="#d9822b"/>
+    <text x="32" y="40" font-size="10" fill="#8a4b10" text-anchor="middle">alert</text>
+  </g>
+  <path d="M905 210 L935 180" stroke="#d9822b" stroke-width="3" marker-end="url(#b)"/>
+  <path d="M905 250 L935 300" stroke="#d9822b" stroke-width="3" marker-end="url(#b)"/>
+  <text x="900" y="410" font-size="14" font-weight="700" fill="#0b1d2e">Family phones</text>
+  <text x="900" y="430" font-size="12" fill="#4a6272">ntfy app, anywhere</text>
+
+  <!-- tailscale later -->
+  <path d="M552 410 C700 470 850 450 936 345" fill="none" stroke="#7a8fa0" stroke-width="2.5" stroke-dasharray="3 6"/>
+  <text x="660" y="490" font-size="12" fill="#7a8fa0">Phase 2: live view away from home over Tailscale (free, no port forwarding)</text>
+</svg>

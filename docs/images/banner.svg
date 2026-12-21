@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1d2e"/>
+      <stop offset="1" stop-color="#123b52"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <!-- grid dots -->
+  <g fill="#ffffff" opacity="0.06">
+    <circle cx="700" cy="40" r="3"/><circle cx="760" cy="40" r="3"/><circle cx="820" cy="40" r="3"/><circle cx="880" cy="40" r="3"/><circle cx="940" cy="40" r="3"/><circle cx="1000" cy="40" r="3"/><circle cx="1060" cy="40" r="3"/><circle cx="1120" cy="40" r="3"/>
+    <circle cx="700" cy="280" r="3"/><circle cx="760" cy="280" r="3"/><circle cx="820" cy="280" r="3"/><circle cx="880" cy="280" r="3"/><circle cx="940" cy="280" r="3"/><circle cx="1000" cy="280" r="3"/><circle cx="1060" cy="280" r="3"/><circle cx="1120" cy="280" r="3"/>
+  </g>
+  <!-- eye mark -->
+  <g transform="translate(70,95)">
+    <path d="M0 65 Q65 0 130 65 Q65 130 0 65 Z" fill="none" stroke="#4fd1c5" stroke-width="8"/>
+    <circle cx="65" cy="65" r="26" fill="#4fd1c5"/>
+    <circle cx="65" cy="65" r="10" fill="#0b1d2e"/>
+  </g>
+  <text x="240" y="150" font-size="84" font-weight="800" fill="#ffffff" letter-spacing="6">NETRAX</text>
+  <text x="244" y="196" font-size="26" fill="#b9d7e6">Old phones in, home CCTV hub out.</text>
+  <text x="244" y="236" font-size="20" fill="#7fa9be">Free · Offline-first · 24/7 backup · Family alerts · Personal use</text>
+  <!-- camera to phone illustration -->
+  <g transform="translate(830,85)">
+    <!-- camera 1 -->
+    <g>
+      <rect x="0" y="0" width="70" height="44" rx="10" fill="#e6f2f7"/>
+      <circle cx="35" cy="22" r="13" fill="#0b1d2e"/><circle cx="35" cy="22" r="6" fill="#4fd1c5"/>
+      <rect x="30" y="44" width="10" height="16" fill="#e6f2f7"/>
+    </g>
+    <g transform="translate(0,96)">
+      <rect x="0" y="0" width="70" height="44" rx="10" fill="#e6f2f7"/>
+      <circle cx="35" cy="22" r="13" fill="#0b1d2e"/><circle cx="35" cy="22" r="6" fill="#4fd1c5"/>
+      <rect x="30" y="44" width="10" height="16" fill="#e6f2f7"/>
+    </g>
+    <!-- flows -->
+    <path d="M78 22 C130 22 130 75 175 75" fill="none" stroke="#4fd1c5" stroke-width="4" stroke-dasharray="8 7"/>
+    <path d="M78 118 C130 118 130 85 175 85" fill="none" stroke="#4fd1c5" stroke-width="4" stroke-dasharray="8 7"/>
+    <!-- hub phone -->
+    <g transform="translate(180,10)">
+      <rect x="0" y="0" width="88" height="150" rx="14" fill="#e6f2f7"/>
+      <rect x="8" y="16" width="72" height="112" rx="4" fill="#123b52"/>
+      <circle cx="44" cy="140" r="5" fill="#7fa9be"/>
+      <circle cx="44" cy="58" r="10" fill="#ff5d5d"/>
+      <text x="44" y="96" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">REC</text>
+      <rect x="18" y="106" width="52" height="8" rx="4" fill="#4fd1c5"/>
+    </g>
+  </g>
+</svg>
