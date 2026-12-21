@@ -6,3 +6,13 @@ local.properties
 .DS_Store
 captures/
 .kotlin/
+
+# Signing secrets: never commit (the release key lives outside the repo)
+*.jks
+*.keystore
+keystore.properties
+
+# Build outputs
+*.apk
+*.aab
+node_modules/
